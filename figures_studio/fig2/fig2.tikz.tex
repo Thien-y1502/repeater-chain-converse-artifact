@@ -1,0 +1,38 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiSlate}{HTML}{334155}
+\definecolor{oiGrey}{HTML}{64748B}
+\begin{document}
+\begin{tikzpicture}[x=1.0cm, y=0.95cm, >=Latex, font=\normalsize]
+% Round axis
+\draw[-{Latex[length=2.3mm]}, line width=0.95pt, color=oiSlate] (0.5, 0) -- (12.2, 0) node[right=3pt] {Round};
+
+% Ticks
+\draw[line width=0.9pt] (2.2, 0.14) -- (2.2, -0.14) node[below=3pt] {$t_0$};
+\draw[line width=0.9pt] (4.8, 0.14) -- (4.8, -0.14) node[below=3pt] {$t_0 + w - 1$};
+\draw[line width=0.9pt] (6.8, 0.14) -- (6.8, -0.14) node[below=3pt] {$t_0 + w$};
+\draw[line width=0.9pt] (11.2, 0.14) -- (11.2, -0.14) node[below=3pt] {$t_0 + H$};
+
+% Vertical guide dashed lines
+\draw[dashed, color=oiGrey, line width=0.85pt] (2.2, 0.14) -- (2.2, 2.35);
+\draw[dashed, color=oiGrey, line width=0.85pt] (6.8, 0.14) -- (6.8, 2.35);
+
+% Old-memory influence interval [t_0, t_0+w-1]
+\draw[line width=6pt, color=oiBlue!65] (2.2, 0.95) -- (4.8, 0.95);
+\node[anchor=east, text=oiBlue!90!black] at (2.00, 0.95) {Old-memory window};
+
+% Certified event interval [t_0+w, t_0+H]
+\draw[line width=6pt, color=oiGreen] (6.8, 1.50) -- (11.2, 1.50);
+\node[anchor=south, text=oiGreen!85!black] at (9.00, 1.72) {Certified delivery event};
+
+% Callout box cleanly separated above Certified delivery event
+\node[draw=oiGreen!75!black, fill=oiGreen!7, rounded corners=2pt, line width=0.8pt, inner sep=4pt, align=center, font=\small]
+  at (9.05, 2.88) {Every contributing elementary link\\was generated strictly after $t_0$};
+\end{tikzpicture}
+\end{document}

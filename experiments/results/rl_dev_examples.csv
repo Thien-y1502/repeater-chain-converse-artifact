@@ -1,0 +1,7 @@
+policy,episodes,true_ratio,certified_ratio
+"Tabular Q-learning, seed 0",5000,1.770,1.820
+"Tabular Q-learning, seed 0",20000,1.333,1.370
+"Tabular Q-learning, seed 0",60000,1.149,1.181
+"Tabular Q-learning, seed 1",5000,1.533,1.576
+"Tabular Q-learning, seed 1",20000,1.287,1.324
+Iterated model-based learner,$6\times300$,1.118,1.149

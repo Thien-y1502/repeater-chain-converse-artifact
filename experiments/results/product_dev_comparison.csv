@@ -1,0 +1,5 @@
+setting,segments,ratio_tau_L,method
+"$p=0.3$, $p_s=0.5$, $c=2$",5,1.016,Exact $Q$
+"$p=0.3$, $p_s=0.5$, $c=2$",6,2.83,Composed $Q$
+"$p=0.5$, $p_s=0.9$, easy setting",5,1.46,Development comparison
+"$p=0.5$, $p_s=0.9$, easy setting",6,1.66,Composed bound
