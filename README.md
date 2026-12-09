@@ -1,8 +1,8 @@
-# Policy-Independent Entanglement-Delivery Bounds in Quantum Repeater Chains with Finite Memory Cutoffs
+# Policy-Independent Multi-Horizon Linear-Programming Converses for Quantum Repeater Chains
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Confirmatory tabular datasets and vector figure reproducibility studio for policy-independent repeater chain waiting-time bounds.
+Reproducibility scripts, CPU swap-asap verification, and Q1 figure pipelines for quantum repeater chain converses.
 
 ## Repository Structure
 
