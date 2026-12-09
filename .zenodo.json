@@ -1,6 +1,6 @@
 {
-  "title": "Policy-Independent Multi-Horizon Linear-Programming Converses for Quantum Repeater Chains: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducibility scripts, CPU swap-asap verification, and Q1 figure pipelines for quantum repeater chain converses.",
+  "title": "Policy-Independent Converse for Quantum Repeater Chains: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Reproducibility code, LP/DP/MC verification outputs, and vector figures for repeater chain converses.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",

@@ -2,21 +2,21 @@
   "stem": "fig2",
   "renderer": "LaTeX_TikZ_Standalone_Tectonic_0.17.0",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-08T19:00:29.932686+00:00",
+  "generated_utc": "2026-12-09T05:40:31.150503+00:00",
   "dpi_png": 600,
   "source_tex": "fig2.tikz.tex",
   "outputs": {
     "pdf": {
       "file": "fig2.pdf",
-      "sha256": "791e8dcbe90c973a7903c11df6ec7aaa3e2c63f02ef48296d4bfb0623e01ae74"
+      "sha256": "5c8e37c181f34e1286021695072cd5a906548f5e4c9ce8062be036f9145e934b"
     },
     "png": {
       "file": "fig2.png",
-      "sha256": "b53b16faadaf026e2ce7818fd4f09ee31d300f6ac9d8fae62f12ac6a319a6c9a"
+      "sha256": "712b73ec32de49a608b0f3fa2db093dfab8c94316105f7bd9e5499237de55abe"
     },
     "svg": {
       "file": "fig2.svg",
-      "sha256": "03de03e8d0befa325877818c86c260864bdecb8e4876182e96e8fbda43df5b8b"
+      "sha256": "12fab936abccfdb357eb9394503dfca193bb814f2ebbff04e2d9ade151bcfdbe"
     }
   }
 }

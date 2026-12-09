@@ -17,7 +17,7 @@
 ]
 % Top physical model banner
 \node[draw=oiSlate!65, fill=oiSlate!4, rounded corners=2pt, line width=0.8pt, inner sep=4pt, anchor=center]
-  (banner) at (4.5, 2.55) {Elementary generation $p$ on empty segments;\quad swap $p_s$ at eligible nodes};
+  (banner) at (4.5, 2.55) {Elementary generation $p$ on empty segments; swap $p_s$ at eligible nodes};
 
 % Six elementary segments (nodes 0..6)
 \node[anchor=east, font=\small, text=oiSlate] at (-0.35, 1.30) {Chain ($n=6$)};
@@ -28,15 +28,15 @@
   \draw[line width=1.8pt, color=oiBlue] (n\a) -- (n\b);
 }
 
-% Bottom control blocks connected orthogonally
-\node[bx=oiGreen, minimum width=36mm, minimum height=12mm] (store) at (1.8, -0.55)
+% Bottom control blocks strictly aligned beneath node 1 (x=1.5) and node 5 (x=7.5)
+\node[bx=oiGreen, minimum width=36mm, minimum height=12mm] (store) at (1.5, -0.55)
   {Stored link state\\$(i,j,a),\; a \le c$};
-\node[bx=oiOrange, minimum width=36mm, minimum height=12mm] (ctrl) at (7.4, -0.55)
+\node[bx=oiOrange, minimum width=36mm, minimum height=12mm] (ctrl) at (7.5, -0.55)
   {Controller\\discard / swap};
 
-% Orthogonal connections
-\draw[arr, dashed] (n1.south) -- ++(0,-0.45) -| (store.north);
+% Exact straight vertical & horizontal orthogonal connections (zero dog-leg kinks!)
+\draw[arr, dashed] (n1.south) -- (store.north);
 \draw[arr] (store.east) -- (ctrl.west) node[midway, above=2pt, font=\small] {observations};
-\draw[arr] (ctrl.north) -- (7.4, 0.90) node[midway, right=3pt, font=\small] {actions};
+\draw[arr] (ctrl.north) -- (n5.south) node[midway, right=3pt, font=\small] {actions};
 \end{tikzpicture}
 \end{document}

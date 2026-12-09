@@ -3,7 +3,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
 \definecolor{oiBlue}{HTML}{0072B2}
 \definecolor{oiGreen}{HTML}{009E73}
 \definecolor{oiSlate}{HTML}{334155}
@@ -19,9 +19,9 @@
 \draw[line width=0.9pt] (6.8, 0.14) -- (6.8, -0.14) node[below=3pt] {$t_0 + w$};
 \draw[line width=0.9pt] (11.2, 0.14) -- (11.2, -0.14) node[below=3pt] {$t_0 + H$};
 
-% Vertical guide dashed lines
-\draw[dashed, color=oiGrey, line width=0.85pt] (2.2, 0.14) -- (2.2, 2.35);
-\draw[dashed, color=oiGrey, line width=0.85pt] (6.8, 0.14) -- (6.8, 2.35);
+% Vertical guide dashed lines terminated cleanly at their respective interval bars
+\draw[dashed, color=oiGrey, line width=0.85pt] (2.2, 0.14) -- (2.2, 1.05);
+\draw[dashed, color=oiGrey, line width=0.85pt] (6.8, 0.14) -- (6.8, 1.62);
 
 % Old-memory influence interval [t_0, t_0+w-1]
 \draw[line width=6pt, color=oiBlue!65] (2.2, 0.95) -- (4.8, 0.95);
@@ -31,8 +31,9 @@
 \draw[line width=6pt, color=oiGreen] (6.8, 1.50) -- (11.2, 1.50);
 \node[anchor=south, text=oiGreen!85!black] at (9.00, 1.72) {Certified delivery event};
 
-% Callout box cleanly separated above Certified delivery event
+% Callout box cleanly separated above with curly brace linking [t_0+w, t_0+H]
+\draw[decorate, decoration={brace, amplitude=5pt}, line width=0.85pt, color=oiGreen!75!black] (6.8, 2.20) -- (11.2, 2.20);
 \node[draw=oiGreen!75!black, fill=oiGreen!7, rounded corners=2pt, line width=0.8pt, inner sep=4pt, align=center, font=\small]
-  at (9.05, 2.88) {Every contributing elementary link\\was generated strictly after $t_0$};
+  at (9.00, 2.95) {Every contributing elementary link\\was generated strictly after $t_0$};
 \end{tikzpicture}
 \end{document}

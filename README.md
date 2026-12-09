@@ -1,8 +1,8 @@
-# Policy-Independent Multi-Horizon Linear-Programming Converses for Quantum Repeater Chains
+# Policy-Independent Converse for Quantum Repeater Chains
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility scripts, CPU swap-asap verification, and Q1 figure pipelines for quantum repeater chain converses.
+Reproducibility code, LP/DP/MC verification outputs, and vector figures for repeater chain converses.
 
 ## Repository Structure
 
