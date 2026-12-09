@@ -33,7 +33,7 @@ for pval, ps, lbl, col, mk in pairs:
         ax.plot(grp.n + dodge[cval], grp.ratio_tau_L, color=col, ls=ls, lw=1.7, marker=mk, markersize=4.9,
                 markeredgecolor="white", markeredgewidth=0.5, zorder=3)
 
-add_clean_lateral_callout(ax, (3.48, 1.10), (3.85, 1.123), r"Rare-delivery criterion ($1.10$)", color=OI["slate"], side="right", shrinkB=5, fontsize=8.5)
+add_clean_lateral_callout(ax, (5.48, 1.10), (5.02, 1.146), r"Rare-delivery criterion ($1.10$)", color=OI["slate"], side="right", shrinkB=5, fontsize=8.5)
 
 handles = [
     Line2D([], [], color=col, ls="-", lw=1.8, marker=mk, markersize=5.0, label=lbl)
