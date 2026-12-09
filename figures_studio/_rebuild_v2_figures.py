@@ -119,7 +119,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, r"D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\_SHARED_Q1_STUDIO_V2")
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes
+from q1_figure_kit import OI, add_clean_lateral_callout, apply_style, export_figure, ortho_callout, place_top_legend, style_axes
 
 DATA_CSV = pathlib.Path(r"D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\24_J33_Repeater_Converse\\experiments\\results\\grid_28_confirmatory.csv")
 OUT_BASE = pathlib.Path(r"D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\24_J33_Repeater_Converse\\figures_studio")
@@ -171,9 +171,9 @@ ax.set_xlim(2.88, 6.12)
 ax.set_ylim(6.5, 580.0)
 ax.set_xlabel("Number of elementary segments $n$")
 ax.set_ylabel("Expected rounds / lower bound (log scale)")
-ax.legend(handles=cfg_handles, loc="upper left", ncol=2, frameon=False, columnspacing=1.0, handletextpad=0.45)
 style_axes(ax, grid="major")
 fig.tight_layout()
+place_top_legend(fig, handles=cfg_handles, labels=[h.get_label() for h in cfg_handles], ncol=3, y=0.93, top_margin=0.84)
 
 export_figure(fig, OUT_BASE / "fig3", "fig3", overleaf_pdf=OVERLEAF / "fig3.pdf", source_csvs=[DATA_CSV], preset="springer_snjnl", dpi=600)
 ''',
@@ -221,9 +221,9 @@ ax.set_xlim(2.88, 6.12)
 ax.set_ylim(0.992, 1.188)
 ax.set_xlabel("Number of elementary segments $n$")
 ax.set_ylabel(r"Tightness ratio $\tau_n^* / L_n$")
-ax.legend(handles=handles, loc="upper right", ncol=2, frameon=False, columnspacing=0.9, handletextpad=0.4)
 style_axes(ax, grid="major")
 fig.tight_layout()
+place_top_legend(fig, handles=handles, labels=[h.get_label() for h in handles], ncol=3, y=0.93, top_margin=0.84)
 
 export_figure(fig, OUT_BASE / "fig4", "fig4", overleaf_pdf=OVERLEAF / "fig4.pdf", source_csvs=[DATA_CSV], preset="springer_snjnl", dpi=600)
 ''',
@@ -253,7 +253,7 @@ for pval, ps, lbl, col, mk in pairs:
         ax.plot(grp.n, grp.advantage_asap_over_opt, color=col, ls=ls, lw=1.9, marker=mk, markersize=5.8,
                 markeredgecolor="white", markeredgewidth=0.5, zorder=3)
 
-ortho_callout(ax, r"Peak observed ratio $1.422$ ($n=6$)", (6.0, 1.4215), (5.05, 1.452), color=OI["green"], fontsize=9.0)
+add_clean_lateral_callout(ax, (6.0, 1.4215), (5.55, 1.4215), r"Peak observed ratio $1.422$ ($n=6$)", color=OI["green"], side="left", shrinkB=5, fontsize=9.0, arrowprops=dict(arrowstyle="-|>", color=OI["green"], lw=1.2, shrinkA=2.0, shrinkB=5.0))
 
 handles = [
     Line2D([], [], color=col, ls="-", lw=1.9, marker=mk, markersize=5.6, label=lbl)
@@ -268,9 +268,9 @@ ax.set_xlim(2.88, 6.12)
 ax.set_ylim(0.985, 1.500)
 ax.set_xlabel("Number of elementary segments $n$")
 ax.set_ylabel(r"Policy advantage $\tau_n^{\mathrm{asap}} / \tau_n^*$")
-ax.legend(handles=handles, loc="upper left", ncol=2, frameon=False, columnspacing=0.9, handletextpad=0.4)
 style_axes(ax, grid="major")
 fig.tight_layout()
+place_top_legend(fig, handles=handles, labels=[h.get_label() for h in handles], ncol=3, y=0.93, top_margin=0.84)
 
 export_figure(fig, OUT_BASE / "fig5", "fig5", overleaf_pdf=OVERLEAF / "fig5.pdf", source_csvs=[DATA_CSV], preset="springer_snjnl", dpi=600)
 ''',

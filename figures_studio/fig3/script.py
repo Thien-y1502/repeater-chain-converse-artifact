@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes
 
 DATA_CSV = pathlib.Path(r"<LOCAL_WORKSPACE_REDACTED>")
 OUT_BASE = pathlib.Path(r"<LOCAL_WORKSPACE_REDACTED>")
@@ -56,8 +56,8 @@ ax.set_xlim(2.88, 6.12)
 ax.set_ylim(6.5, 580.0)
 ax.set_xlabel("Number of elementary segments $n$")
 ax.set_ylabel("Expected rounds / lower bound (log scale)")
-ax.legend(handles=cfg_handles, loc="upper left", ncol=2, frameon=False, columnspacing=1.0, handletextpad=0.45)
 style_axes(ax, grid="major")
 fig.tight_layout()
+place_top_legend(fig, handles=cfg_handles, labels=[h.get_label() for h in cfg_handles], ncol=3, y=0.93, top_margin=0.84)
 
 export_figure(fig, OUT_BASE / "fig3", "fig3", overleaf_pdf=OVERLEAF / "fig3.pdf", source_csvs=[DATA_CSV], preset="springer_snjnl", dpi=600)

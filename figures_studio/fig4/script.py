@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, r"<LOCAL_WORKSPACE_REDACTED>")
-from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, style_axes
+from q1_figure_kit import OI, apply_style, export_figure, ortho_callout, place_top_legend, style_axes
 
 DATA_CSV = pathlib.Path(r"<LOCAL_WORKSPACE_REDACTED>")
 OUT_BASE = pathlib.Path(r"<LOCAL_WORKSPACE_REDACTED>")
@@ -56,8 +56,8 @@ ax.set_xlim(2.88, 6.12)
 ax.set_ylim(0.992, 1.188)
 ax.set_xlabel("Number of elementary segments $n$")
 ax.set_ylabel(r"Tightness ratio $\tau_n^* / L_n$")
-ax.legend(handles=handles, loc="upper right", ncol=2, frameon=False, columnspacing=0.9, handletextpad=0.4)
 style_axes(ax, grid="major")
 fig.tight_layout()
+place_top_legend(fig, handles=handles, labels=[h.get_label() for h in handles], ncol=3, y=0.93, top_margin=0.84)
 
 export_figure(fig, OUT_BASE / "fig4", "fig4", overleaf_pdf=OVERLEAF / "fig4.pdf", source_csvs=[DATA_CSV], preset="springer_snjnl", dpi=600)
